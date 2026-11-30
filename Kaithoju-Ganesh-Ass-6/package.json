@@ -1,0 +1,16 @@
+{
+  "name": "simple-web-server",
+  "version": "1.0.0",
+  "description": "The code present in the project is created using node.js ",
+  "license": "ISC",
+  "author": "Kaithoju Ganesh",
+  "type": "commonjs",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "dependencies": {
+    "nodemon": "^3.1.14"
+  }
+}
