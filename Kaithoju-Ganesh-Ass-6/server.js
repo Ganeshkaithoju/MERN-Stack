@@ -6,7 +6,7 @@ const http = require('http');
 const fs = require('fs');
 const path = require('path');
 
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 
 // Map each valid URL route to its file inside the project
 const ROUTES = {
@@ -48,7 +48,8 @@ function sendFile(res, filePath, statusCode = 200) {
     });
 }
 
-const server = http.createServer((req, res) => {
+// Handles every incoming HTTP request and sends the matching HTML/CSS file
+function handleRequest(req, res) {
     // Only allow GET requests for reading pages and static files
     if (req.method !== 'GET') {
         res.writeHead(405, { 'Content-Type': 'text/plain; charset=utf-8' });
@@ -69,8 +70,16 @@ const server = http.createServer((req, res) => {
 
     // 2. Unknown routes return the custom 404 page with HTTP status 404
     return sendFile(res, path.join(__dirname, 'public/404.html'), 404);
-});
+}
 
-server.listen(PORT, () => {
-    console.log(`Server is running on http://localhost:${PORT}`);
-});
+const server = http.createServer(handleRequest);
+
+// Start listening only when run directly (e.g. "node server.js"),
+// while allowing serverless platforms like Vercel to call handleRequest directly
+if (require.main === module) {
+    server.listen(PORT, () => {
+        console.log(`Server is running on http://localhost:${PORT}`);
+    });
+}
+
+module.exports = handleRequest;
