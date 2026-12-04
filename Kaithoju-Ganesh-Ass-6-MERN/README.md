@@ -67,11 +67,12 @@ http://localhost:5173
 
 ## Available Scripts
 
-| Command | Description |
-| --- | --- |
-| `npm run dev` | Starts the Vite development server |
-| `npm run build` | Creates an optimized production build in `dist/` |
-| `npm run preview` | Locally previews the production build |
+
+| Command           | Description                                      |
+| ------------------- | -------------------------------------------------- |
+| `npm run dev`     | Starts the Vite development server               |
+| `npm run build`   | Creates an optimized production build in `dist/` |
+| `npm run preview` | Locally previews the production build            |
 
 ## How It Works
 
@@ -128,13 +129,6 @@ npm run build
 
 The generated files will be available in the `dist/` directory.
 
-## Deploy to Vercel
+## Vercel Deployed Link:
 
-Import the GitHub repository into Vercel and set the project root directory to `Kaithoju-Ganesh-Ass-6-MERN`. Use the following build settings:
-
-```text
-Build command: npm run build
-Output directory: dist
-```
-
-Vercel automatically deploys the latest changes after they are pushed to the configured GitHub branch.
+[kaithoju-ganesh-ass-6.vercel.app](https://kaithoju-ganesh-ass-6.vercel.app/)
